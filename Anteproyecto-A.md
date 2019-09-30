@@ -13,6 +13,10 @@ Para el Control del motor el driver tiene 4 pins (Q1, Q2, Q3 y Q4) los cuales so
 * Paridad: Representa si el step actual en el que se encuentra es par (1) o impar(0), si el motor empieza en posición 1 se inicializa en 0.
 * Sentido: Marca si el motor se mueve en forma horaria o antihoraria, lo cual afecta cómo se recorre la tabla y si Posición crece o decrece.
 
+### Protocolo de comunicación:
+La comunicación es serial asíncrona por el puerto RS232, la tasa de baudios debería ser la mayor posible (115.200 baudios) y como 
+
+
 ![](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Anteproyecto/Esquema%20control%20Motor.png)
 
 Los cambios de un step a otro es sólo negar Q1 y Q2 o negar Q3 y Q4, estos se deben alternar al ir en un sentido pero son opuestos al ir en el otro sentido. Para las variables elegidas para controlarlo basta con comparar el sentido en que se mueve y la paridad del step actual. Luego de cambiar estas salidas basta con cambiar la Paridad y la Posición.
