@@ -1,10 +1,15 @@
 ## Hardware
-### Compoentes a utilizar:
+### Componentes a utilizar:
 * 1 OpAmp Single Supply LM324 (Unity Gain Bandwith: 1 MHz, SR: 2V/µs)
 * 1 Resistencia 1,6kΩ ± 5%
 * 2 Resistencias 15kΩ ± 5%
 * 2 Resistencias 22kΩ ± 5%
 * 4 Capacitores electrolíticos 10µF ± 20%
+
+### Sensores:
+* Sensor de proximidad de ultrasonido SFR04/SFR05
+* Detector infrarojo de proximidad (10 a 80 cm) Sharp GP2Y0A21YK
+
 
 ***
 ## Microcontrolador
