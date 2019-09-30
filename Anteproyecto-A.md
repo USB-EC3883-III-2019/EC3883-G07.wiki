@@ -34,4 +34,4 @@ Con esta librería se diseñará y armará la interfaz gráfica, la cual contar�
 * Gráfica del sonar
 * Selector Sonar / Lidar / Fusión
 * Almacenamiento de datos en un log
-* La posición actual del motor (ángulo)
+* Indicar la posición actual del motor (ángulo)
