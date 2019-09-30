@@ -1,3 +1,4 @@
+***
 ## Microcontrolador
 ### Funcionamiento general
 La función del microcontrolador será la de recibir la información de los sensores (ultrasonido e infrarrojo), empaquetar la información, quizás filtrarla, comunicación con la computadora y control de la posición del motor. Para hacer todo eso se tiene el esquema general de cómo funcionará:
