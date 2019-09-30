@@ -15,3 +15,23 @@ Para el Control del motor el driver tiene 4 pins (Q1, Q2, Q3 y Q4) los cuales so
 ![](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Anteproyecto/Esquema%20control%20Motor.png)
 
 Los cambios de un step a otro es sólo negar Q1 y Q2 o negar Q3 y Q4, estos se deben alternar al ir en un sentido pero son opuestos al ir en el otro sentido. Para las variables elegidas para controlarlo basta con comparar el sentido en que se mueve y la paridad del step actual. Luego de cambiar estas salidas basta con cambiar la Paridad y la Posición.
+
+****
+## Software
+Se utilizará el lenguaje de Python para realizar la interfaz gráfica del SOLINDAR, para ello se hará uso de las siguientes posibles librerías: 
+* Matplotlib
+* Numpy
+* PyQt
+* PyBluez  
+
+Donde:
+### PyBluez:  
+Será quien nos brindará la comunicación vía BLuetooth con el microcontrolador, para ello se usará el protocolo RFCOMM, el cual emula puertos serie RS-232. Puede existir un cambio en el protocolo a usar dependiendo del protocolo que maneje el microcontrolador.  
+### Numpy y Matplotlib:  
+Nos permitirán manipular los datos realizando la decodificación del entramado, separando y ajustando la información a usar en la graficación y funcionamiento de la interfaz.  
+### PyQt:  
+Con esta librería se diseñará y armará la interfaz gráfica, la cual contará con:  
+* Gráfica del sonar
+* Selector Sonar / Lidar / Fusión
+* Almacenamiento de datos en un log
+* La posición actual del motor (ángulo)
