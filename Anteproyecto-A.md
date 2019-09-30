@@ -1,5 +1,5 @@
 ## Hardware
-###Compoentes a utilizar:
+### Compoentes a utilizar:
 * 1 OpAmp Single Supply LM324 (Unity Gain Bandwith: 1 MHz, SR: 2V/µs)
 * 1 Resistencia 1,6kΩ ± 5%
 * 2 Resistencias 15kΩ ± 5%
