@@ -35,7 +35,7 @@ La comunicación es serial asíncrona por el puerto RS232, la tasa de baudios de
 
 ![](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Anteproyecto/Protocolo%20de%20Comunicaci%C3%B3n1.png)
 
-Para este entramado se le asignaron 6 bits a la Posición para representar 64 medios pasos. En el caso de Sonar se le asignan 10 bits para el caso de la mayor lectura posible de distancia y al Lidar se le asigna la mayor resolución posible del ADC (12 bits). 
+Para este entramado se le asignaron 6 bits a la Posición para representar 64 medios pasos. En el caso de Sonar se le asignan 10 bits para el caso de la mayor lectura posible de distancia y al Lidar se le asigna la mayor resolución posible del ADC (12 bits). Esto suma un total de 27 bits, ubicados en 4 bytes con el primer bit de cada uno siendo la cabecera, para marcar el inicio del paquete de datos con la cabecera 00.
 ****
 ## Software
 Se utilizará el lenguaje de Python para realizar la interfaz gráfica del SOLINDAR, para ello se hará uso de las siguientes posibles librerías: 
