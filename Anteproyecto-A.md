@@ -26,7 +26,7 @@ Se utilizará el lenguaje de Python para realizar la interfaz gráfica del SOLIN
 
 Donde:
 ### PyBluez:  
-Será quien nos brindará la comunicación vía BLuetooth con el microcontrolador, para ello se usará el protocolo RFCOMM, el cual emula puertos serie RS-232. Puede existir un cambio en el protocolo a usar dependiendo del protocolo que maneje el microcontrolador.  
+Será quien nos brindará la comunicación vía BLuetooth con el microcontrolador, para ello se usará el protocolo RFCOMM, el cual emula puertos serie RS-232. Puede existir un cambio en el protocolo a usar dependiendo del protocolo que maneje el adaptador de Bluetooth del microcontrolador (eb501-SER).  
 ### Numpy y Matplotlib:  
 Nos permitirán manipular los datos realizando la decodificación del entramado, separando y ajustando la información a usar en la graficación y funcionamiento de la interfaz.  
 ### PyQt:  
