@@ -14,6 +14,7 @@
 Básicamente vamos a necesitar los circuitos de adquisición de los dos sensores a utilizar
 
 #### Circuito Adquisicion Infrarojo
+Este circuito de adquisición consiste de tres partes, en primer lugar un filtro RC pasa-alto con una frecuencia de corte de 10Hz seguido de un seguidor de voltaje para ajustar la impedancia y finalmente un divisor de voltaje para asegurar que la señal que llega al micro no pase de 3V (ya que el sensor puede entregar señales de salida en un rango superior a dicho valor)
 ![](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Anteproyecto/Circuito%20Adquisicion%20Infrarojo.jpg)
 #### Circuito Adquisicion Ultrasonido:
 Como la salida de este sensor es una señal digital, lo único que se necesita es asegurar que la señal que llega al microcontrolador no pase de 3V por lo que bastará con un simple divior de voltaje. 
