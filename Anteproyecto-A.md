@@ -14,8 +14,7 @@
 Básicamente vamos a necesitar los circuitos de adquisición de los dos sensores a utilizar
 
 #### Circuito Adquisicion Infrarojo
-![](ht
-://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Anteproyecto/Circuito%20Adquisicion%20Infrarojo.jpg)
+![](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Anteproyecto/Circuito%20Adquisicion%20Infrarojo.jpg)
 #### Circuito Adquisicion Infrarojo
 ![](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Anteproyecto/Circuito%20Adquisicion%20Ultrasonido.jpg)
 
