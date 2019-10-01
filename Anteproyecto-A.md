@@ -16,6 +16,7 @@ Básicamente vamos a necesitar los circuitos de adquisición de los dos sensores
 #### Circuito Adquisicion Infrarojo
 ![](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Anteproyecto/Circuito%20Adquisicion%20Infrarojo.jpg)
 #### Circuito Adquisicion Ultrasonido:
+Como la salida de este sensor es una señal digital, lo único que se necesita es asegurar que la señal que llega al microcontrolador no pase de 3V por lo que bastará con un simple divior de voltaje. 
 ![](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Anteproyecto/Circuito%20Adquisicion%20Ultrasonido.jpg)
 
 ***
