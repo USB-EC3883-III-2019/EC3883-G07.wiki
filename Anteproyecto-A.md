@@ -10,11 +10,13 @@
 * Sensor de proximidad de ultrasonido SFR04/SFR05
 * Detector infrarojo de proximidad (10 a 80 cm) Sharp GP2Y0A21YK
 
-###Circuitos:
+### Circuitos:
 Básicamente vamos a necesitar los circuitos de adquisición de los dos sensores a utilizar
 
-![](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Anteproyecto/Circuito%20Adquisicion%20Infrarojo.jpg)
-
+#### Circuito Adquisicion Infrarojo
+![](ht
+://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Anteproyecto/Circuito%20Adquisicion%20Infrarojo.jpg)
+#### Circuito Adquisicion Infrarojo
 ![](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Anteproyecto/Circuito%20Adquisicion%20Ultrasonido.jpg)
 
 ***
