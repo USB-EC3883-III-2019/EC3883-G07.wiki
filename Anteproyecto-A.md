@@ -63,4 +63,5 @@ Con esta librería se diseñará y armará la interfaz gráfica, la cual contar�
 * Gráfica del sonar
 * Selector Sonar / Lidar / Fusión
 * Almacenamiento de datos en un log
-* Indicar la posición actual del motor (ángulo)
+* Indicar la posición actual del motor (ángulo)  
+![Software](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Anteproyecto/Software.JPG)
