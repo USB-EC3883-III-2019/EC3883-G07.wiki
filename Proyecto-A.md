@@ -13,7 +13,17 @@ En el caso de la Lectura, hay que tomar en cuenta que el sensor infrarrojo se ac
 
 ![](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Proyecto%20A/Diagrama%20Lectura.png)
 
-Para la Lectura se inicia con una lectura del Infrarrojo con el ADC, luego se resetea el contador para medir el tiempo hasta la próxima lectura y asegurarse de que sea una lectura nueva.
+Para la Lectura se inicia con una lectura del Infrarrojo con el ADC, luego se resetea el contador para medir el tiempo hasta la próxima lectura y asegurarse de que sea una lectura nueva. Posteriormente, se inicia la lectura del sonar, para hacer eso se utiliza un Timer_Interrupt de aproximadamente 10 us que se activa luego de hacer Set al BitIO del Trigger y se desactiva luego de hacer Clear del mismo. Luego de mandar el Trigger se espera a recibir el Echo, para esto se utiliza el módulo Capture, el cual tiene un contador integrado con una interrupción externa, lo cual será activado en el flanco de subida y bajada del Echo. Por lo tanto al recibir el flanco de subida del Echo se resetea el contador del Capture y se espera el flanco de bajada, una vez se recibe éste, se guarda el valor del contador. Este valor medido del Capture es en ticks, donde el valor de cada tick lo determina el tiempo máximo de interrupción configurado en el módulo, en este caso se fijó en 4 secs y cada bit es de 61,035 us, esto se utiliza después al calcular la distancia al objetivo en la computadora.
+
+Una vez que se haya terminado la medición del ultrasonido entonces se pasa a esperar a que se pueda volver a medir el infrarrojo. Cuando se haya terminado de realizar todas las mediciones entonces se desactiva el contador del infrarrojo y procede a terminar la lectura y esperar a mover el Motor.
+
+En el estado del Motor se procede a definir las salidas Q para posicionar el siguiente paso del mismo. La forma en que se controla el motor se puede describir con el siguiente esquema:
+
+![](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Proyecto%20A/Diagrama%20Motor.png) 
+
+Para mover el motor se debe modificar los parámetros Q1, Q2, Q3 y Q4 de acuerdo a lo mostrado en la tabla, para ellos se utiliza en módulo MBit, el cual nos permite cambiar varias salidas BitIO con un sólo comando usando un char, donde cada bit representa el estado de la salida correspondiente. Además, el movimiento del motor se controla con 3 variables, Sentido de giro, Step del motor y Posición del motor, las cuales se van cambiando como se indica en el esquema. Una vez se establece la posición del motor, se procede a hacer el filtrado, entramado y envío de la lectura anterior, de manera de que se proceda a hacer la siguiente medición una vez que el motor llegue a su destino. El entramado sigue el siguiente diagrama:
+![](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Proyecto%20A/Diagrama%20entramado.png)
+En el cual se desea aclarar que los valores mandados de Lidar y Sonar son los obtenidos directamente de los módulos y se hace la conversión y escalado de los mismos en la computadora.
 ***
 ## SOFTWARE  
 Tal como fue planteado en el Anteproyecto, fue usado el lenguaje de programación de Python 2.7, contando con el mismo diseño propuesto, pero con una ligera diferencia en la lectura de datos, debido a que no se utilizó comunicación por vía Bluetooth (PyBluez -> PySerial).  
