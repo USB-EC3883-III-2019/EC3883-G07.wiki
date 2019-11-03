@@ -3,7 +3,11 @@
 
 ***
 ## MICROCONTROLADOR
+El rol del microcontrolador en esta implementación consiste controlar el movimiento del motor, leer y procesar los sensores, filtrarlo, entramarlo y enviarlo a la computadora. Estas acciones deben hacerse de forma sincronizada ya que los sensores deben permanecer quietos para hacer una lectura precisa, además de que el sensor infrarrojo se actualiza con una cierta frecuencia, por lo tanto se debe esperar hasta que la nueva lectura sea de un valor actualizado. Para sincronizar se utilizan dos estados, lectura y motor. Cuya función general es la siguiente:
 
+![Esquema del Main](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Proyecto%20A/Diagrama%20Main.png)
+
+Como se puede apreciar
 ***
 ## SOFTWARE  
 Tal como fue planteado en el Anteproyecto, fue usado el lenguaje de programación de Python 2.7, contando con el mismo diseño propuesto, pero con una ligera diferencia en la lectura de datos, debido a que no se utilizó comunicación por vía Bluetooth (PyBluez -> PySerial).  
