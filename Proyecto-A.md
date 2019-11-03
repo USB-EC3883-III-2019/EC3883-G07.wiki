@@ -1,8 +1,10 @@
 # SOLINDAR
 ## HARDWARE
 
+***
 ## MICROCONTROLADOR
 
+***
 ## SOFTWARE  
 Tal como fue planteado en el Anteproyecto, fue usado el lenguaje de programación de Python 2.7, contando con el mismo diseño propuesto, pero con una ligera diferencia en la lectura de datos, debido a que no se utilizó comunicación por vía Bluetooth (PyBluez -> PySerial).  
 ![Software](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Proyecto%20A/SoftwareFinal.JPG)  
@@ -28,3 +30,15 @@ En el ajuste de parámetros, se realizaron las siguientes modificación:
 En estos se sustituye el nuevo dato según la posición (ángulo) del motor, por lo que cada parámetro del vector tiene su correspondiente con la posición. Por ejemplo: `self.rdataS[self.posicion-1] = self.distS`, actualiza el nuevo valor de la distancia obtenida por el Sonar en el vector **rdataS** de acuerdo a la posición en la que se encuentra el motor. Esta aplicación permite iniciar el programa en cualquier momento, sin importar cuanto tiempo tenga el motor en funcionamiento, de manera tal que las gráficas obtenidas corresponderán con la posición del motor sin ningún tipo de error o desfasaje, es decir, sin necesidad de una calibración inicial.  
 
 ### Gráfica
+Después de obtener los datos actualizados se limpia la gráfica anterior y se procede a graficar las distancias solicitadas en coordenadas polares con Matplotlib, en donde:  
+* Se ajustan las características de la gráfica: grids, límites angulares (-117°,117°) y se desfasa en 90° la gráfica para obtener el ángulo 0 en el eje vertical positivo.  
+* Dependiendo del usuario se activan o desactivan las gráficas de: Sonar, Lidar y/o Fusión, en rojo, azul y amarillo correspondientemente.  
+* Se grafica una línea recta de 0 a 80cm, cuyo ángulo dependerá de la posición del motor. Esto se visualiza como el barrido del Radar.  
+![Grafica](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Proyecto%20A/Grafica.JPG)
+
+### Interfaz
+La interfaz gráfica se realizó con PyQt4 y en ella se visualizan:  
+* Las gráficas del Sonar, Lidar y/o Fusión, con sus respectivos selectores.  
+* Displays donde pueden ser observadas con mejor detalle dichas distancias y ángulo.  
+* Una etiqueta que permite observar el estado del Filtro.  
+![Interfaz](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Proyecto%20A/Interfaz.JPG)
