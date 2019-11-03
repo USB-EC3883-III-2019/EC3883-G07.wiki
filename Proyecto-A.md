@@ -16,12 +16,15 @@ En primera instancia, se inicializa el puerto serial y se ajusta la tasa de baud
 Una vez obtenidos los datos por puerto serial, se procedió a realizar la decodificación de los mismos, siguiendo el entramado propuesto y enviado desde el microcontrolador.  
 
 Para decodificación se usaron las variables:  
-* `self.posicion`: correspondiente al número del paso (o medio-paso) que nos permite obtener el ángulo del motor.  
+* `self.posicion`: correspondiente al número del paso (o medio-paso) y nos permite obtener el ángulo del motor. Para conocer el ángulo se realiza la siguiente modificación: `self.ang = -(self.posicion-16)*7.4`, en donde: el signo representa la dirección inicial del motor, **_16_** corresponde a la posición del **ángulo 0** y **_7.4_** es el ángulo correspondiente a cada paso.  
 * `self.filtro`: el cual verifica el estado del filtro (ON/OFF).  
 * `self.distS`: la distancia leída por el Sonar, la cual es escalada según las características del sensor de ultrasonido, para obtener la distancia en cm. En caso de que la distancia fuese mayor a la soportada por el Lidar, se le asigna 80cm (distancia máxima del Lidar).  
 * `self.distL`: distancia del Lidar. Como es sabido las medidas pueden ser erróneas para distancias superiores a 80cm e inferiores a 7,5cm, por lo tanto, en caso de recibir medidas fuera de este rango se ajusta a la distancia máxima o mínima, dependiendo del caso.  
 
+En el ajuste de parámetros, se realizaron las siguientes modificación:  
+* Distancia Fusión: fue solicitada una gráfica de fusión de datos como requerimiento, para ello se utilizó **JESÚS**.  
+* Creación de un log: se genera o sobreescribe un archivo llamado **_log.txt._** para la primera lectura del programa, en el cual se escribe: el ángulo y cada una de las distancias (Sonar, Lidar y Fusión). Para las siguientes lecturas, solamente se agrega la información correspondiente.  
+* Actualización de los datos: se usan los vectores: `self.rdataS`, `self.rdataL`, `self.rdataF`, `self.rad` y `self.pdata`, donde todas las variables con el prefijo **_r_** (radio) corresponden a las distancias, mientras que **_pdata_** y **_rad_** son el ángulo (en radianes) de cada posición y una variable usada para el barrido del Radar, correspondientemente.  
+En estos se sustituye el nuevo dato según la posición (ángulo) del motor, por lo que cada parámetro del vector tiene su correspondiente con la posición. Por ejemplo: `self.rdataS[self.posicion-1] = self.distS`, actualiza el nuevo valor de la distancia obtenida por el Sonar en el vector **rdataS** de acuerdo a la posición en la que se encuentra el motor. Esta aplicación permite iniciar el programa en cualquier momento, sin importar cuanto tiempo tenga el motor en funcionamiento, de manera tal que las gráficas obtenidas corresponderán con la posición del motor sin ningún tipo de error o desfasaje, es decir, sin necesidad de una calibración inicial.  
 
-
-
-
+### Gráfica
