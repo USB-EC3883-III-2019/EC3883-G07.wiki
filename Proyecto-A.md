@@ -7,7 +7,13 @@ El rol del microcontrolador en esta implementación consiste controlar el movimi
 
 ![Esquema del Main](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Proyecto%20A/Diagrama%20Main.png)
 
-Como se puede apreciar
+Como se puede apreciar, existen básicamente dos estados en los que se trabaja, Motor y Lectura. Para entrar a cada uno de ellos existe un flag que se activa con una interrupción de timer correspondiente. Una vez que se entra en cada uno de estos estados, se desactivar la interrupción de timer de este estado y se activa la del otro, de esta forma se logra que se alterne entre los estados y que no se entre en uno sin haber terminado apropiadamente la Lectura o el movimiento del Motor.
+
+En el caso de la Lectura, hay que tomar en cuenta que el sensor infrarrojo se actualiza muy lento, por lo tanto al tomar varias mediciones se debe esperar a que el sensor infrarrojo haya cambiado de valor, mientras tanto lo más conveniente es hacer la medición con el sonar, lo cual involucra enviar el trigger por una salida digital y captar el echo por una entrada digital. El esquema general con el que funciona la Lectura es el siguiente:
+
+![](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Proyecto%20A/Diagrama%20Lectura.png)
+
+Para la Lectura se inicia con una lectura del Infrarrojo con el ADC, luego se resetea el contador para medir el tiempo hasta la próxima lectura y asegurarse de que sea una lectura nueva.
 ***
 ## SOFTWARE  
 Tal como fue planteado en el Anteproyecto, fue usado el lenguaje de programación de Python 2.7, contando con el mismo diseño propuesto, pero con una ligera diferencia en la lectura de datos, debido a que no se utilizó comunicación por vía Bluetooth (PyBluez -> PySerial).  
