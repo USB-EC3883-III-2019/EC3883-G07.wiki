@@ -9,6 +9,7 @@ El rol del microcontrolador en esta implementación consiste controlar el movimi
 
 Como se puede apreciar, existen básicamente dos estados en los que se trabaja, Motor y Lectura. Para entrar a cada uno de ellos existe un flag que se activa con una interrupción de timer correspondiente. Una vez que se entra en cada uno de estos estados, se desactivar la interrupción de timer de este estado y se activa la del otro, de esta forma se logra que se alterne entre los estados y que no se entre en uno sin haber terminado apropiadamente la Lectura o el movimiento del Motor.
 
+### Lectura
 En el caso de la Lectura, hay que tomar en cuenta que el sensor infrarrojo se actualiza muy lento, por lo tanto al tomar varias mediciones se debe esperar a que el sensor infrarrojo haya cambiado de valor, mientras tanto lo más conveniente es hacer la medición con el sonar, lo cual involucra enviar el trigger por una salida digital y captar el echo por una entrada digital. El esquema general con el que funciona la Lectura es el siguiente:
 
 ![](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Proyecto%20A/Diagrama%20Lectura.png)
@@ -17,6 +18,7 @@ Para la Lectura se inicia con una lectura del Infrarrojo con el ADC, luego se re
 
 Una vez que se haya terminado la medición del ultrasonido entonces se pasa a esperar a que se pueda volver a medir el infrarrojo. Cuando se haya terminado de realizar todas las mediciones entonces se desactiva el contador del infrarrojo y procede a terminar la lectura y esperar a mover el Motor.
 
+### Motor
 En el estado del Motor se procede a definir las salidas Q para posicionar el siguiente paso del mismo. La forma en que se controla el motor se puede describir con el siguiente esquema:
 
 ![](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Proyecto%20A/Diagrama%20Motor.png) 
@@ -56,7 +58,6 @@ Después de obtener los datos actualizados, se limpia la gráfica anterior y se 
 * Dependiendo del usuario se activan o desactivan las gráficas de: Sonar, Lidar y/o Fusión, en rojo, azul y amarillo correspondientemente.
 ![Sonar, Lidar y Fusión](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Gifs/Sonar%2C%20Lidar%20y%20Fusion.gif)  
 * Se grafica una línea recta de 0 a 80cm, cuyo ángulo dependerá de la posición del motor. Esto se visualiza como el barrido del Radar.  
-![Solindar](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Gifs/Funcionamiento%20Solindar.gif)
 
 
 ### Interfaz
