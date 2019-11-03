@@ -20,7 +20,7 @@ Una vez obtenidos los datos por puerto serial, se procedió a realizar la decodi
 Para decodificación se usaron las variables:  
 * `self.posicion`: correspondiente al número del paso (o medio-paso) y nos permite obtener el ángulo del motor. Para conocer el ángulo se realiza: `self.ang = -(self.posicion-16)*7.4`, en donde: el signo representa la dirección inicial del motor, **_16_** corresponde a la posición del **ángulo 0** y **_7.4_** es el ángulo correspondiente a cada paso.  
 * `self.filtro`: el cual verifica el estado del filtro (ON/OFF).  
-* `self.distS`: la distancia leída por el Sonar, la cual es escalada según las características del sensor de ultrasonido, para obtener la distancia en cm. En caso de que la distancia fuese mayor a la soportada por el Lidar, se le asigna 80cm (distancia máxima del Lidar).  
+* `self.distS`: la distancia leída por el Sonar, la cual es escalada según las características del sensor de ultrasonido para obtener la distancia en cm. En caso de que la distancia fuese mayor a la soportada por el Lidar, se le asigna 80cm (distancia máxima del Lidar).  
 * `self.distL`: distancia del Lidar. Como es sabido las medidas pueden ser erróneas para distancias superiores a 80cm e inferiores a 7,5cm, por lo tanto, en caso de recibir medidas fuera de este rango se ajusta a la distancia máxima o mínima, dependiendo del caso.  
 
 En el ajuste de parámetros, se realizaron las siguientes modificación:  
