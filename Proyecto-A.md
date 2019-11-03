@@ -31,14 +31,20 @@ En estos, se sustituye el nuevo dato según la posición (ángulo) del motor, po
 
 ### Gráfica
 Después de obtener los datos actualizados, se limpia la gráfica anterior y se procede a graficar las distancias solicitadas en coordenadas polares con Matplotlib, donde:  
-* Se ajustan las características de la gráfica: grids, límites angulares (-117°,117°) y se desfasa en 90° la gráfica para obtener el ángulo 0 en el eje vertical positivo.  
-* Dependiendo del usuario se activan o desactivan las gráficas de: Sonar, Lidar y/o Fusión, en rojo, azul y amarillo correspondientemente.  
+* Se ajustan las características de la gráfica: grids, límites angulares (-117°,117°) y se desfasa en 90° la gráfica para obtener el ángulo 0 en el eje vertical positivo.
+![Solindar](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Gifs/Funcionamiento%20Solindar.gif)  
+* Dependiendo del usuario se activan o desactivan las gráficas de: Sonar, Lidar y/o Fusión, en rojo, azul y amarillo correspondientemente.
+![Sonar, Lidar y Fusión](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Gifs/Sonar%2C%20Lidar%20y%20Fusion.gif)  
 * Se grafica una línea recta de 0 a 80cm, cuyo ángulo dependerá de la posición del motor. Esto se visualiza como el barrido del Radar.  
 ![Grafica](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Proyecto%20A/Grafica.JPG)
 
+
 ### Interfaz
 La interfaz gráfica se realizó con PyQt4 y en ella se visualizan:  
+![Interfaz](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Proyecto%20A/Interfaz.JPG)
 * Las gráficas del Sonar, Lidar y/o Fusión, con sus respectivos selectores.  
 * Displays donde pueden ser observadas con mejor detalle dichas distancias y ángulo.  
-* Una etiqueta que permite observar el estado del Filtro.  
-![Interfaz](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Proyecto%20A/Interfaz.JPG)
+* Una etiqueta que permite observar el estado del Filtro.
+![Filtrado](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Gifs/Filtro%20Solindar.gif)  
+
+
