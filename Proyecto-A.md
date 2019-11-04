@@ -1,11 +1,12 @@
 # SOLINDAR
 ## HARDWARE
 Los circuitos de Adquisición de cada sensor se implementaron tal como estaba previsto en el anteproyecto:
-#### Circuito Adquisicion Infrarojo
-![](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Anteproyecto/Circuito%20Adquisicion%20Infrarojo.jpg)
 #### Circuito Adquisicion Ultrasonido:
 ![](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Anteproyecto/Circuito%20Adquisicion%20Ultrasonido.jpg)
-
+#### Circuito Adquisicion Infrarojo
+![](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Anteproyecto/Circuito%20Adquisicion%20Infrarojo.jpg)
+Para la correcta interpretación de la lectura del sonar fue necesario realizar una caracterización del sensor en el rango de distania en las que opera, para ello se efectuaron mediciones desde los 7,5cm hasta los 80cm a intervalos de 2,5cm entre cada una. Para cada distancia se tomaron cinco medidas, las cuales fueron promediadas y con eso se contruyo una curva de valor arrojado por el sensor (ya muestreado por el ADC)en función de la distancia. Con esta curva se realizó un ajuste de tipo exponencial para obtener una expresión que permita interpretar la medición del infrarrojo
+![](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Proyecto%20A/Caracterizacion%20lidar.png)
 ***
 ## MICROCONTROLADOR
 El rol del microcontrolador en esta implementación consiste controlar el movimiento del motor, leer y procesar los sensores, filtrarlo, entramarlo y enviarlo a la computadora. Estas acciones deben hacerse de forma sincronizada ya que los sensores deben permanecer quietos para hacer una lectura precisa, además de que el sensor infrarrojo se actualiza con una cierta frecuencia, por lo tanto se debe esperar hasta que la nueva lectura sea de un valor actualizado. Para sincronizar se utilizan dos estados, lectura y motor. Cuya función general es la siguiente:
