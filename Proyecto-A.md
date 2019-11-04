@@ -1,5 +1,10 @@
 # SOLINDAR
 ## HARDWARE
+Los circuitos de Adquisición de cada sensor se implementaron tal como estaba previsto en el anteproyecto:
+#### Circuito Adquisicion Infrarojo
+![](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Anteproyecto/Circuito%20Adquisicion%20Infrarojo.jpg)
+#### Circuito Adquisicion Ultrasonido:
+![](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Anteproyecto/Circuito%20Adquisicion%20Ultrasonido.jpg)
 
 ***
 ## MICROCONTROLADOR
