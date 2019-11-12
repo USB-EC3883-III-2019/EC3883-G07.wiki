@@ -20,6 +20,11 @@ Ahora, para modular y enviar la información se hizo uso de dos unidades en el D
 
 Una vez se tienen estas dos señales, se modulan ambas al aplicarlas en las entradas de una compuerta AND, la cual realiza una suerte de Modulación de Amplitud cuya salida es la mostrada  al final del diagrama anterior.
 
+### Posicionamiento de motor
+Para ubicar el motor en la zona deseada se hace uso de lo definido en el proyecto anterior con ciertas modificaciones. Se mantiene el vector de estados para los valores Q de control del motor y el control de la posición del motor. Sin embargo, en lugar de hacer un barrido de las posiciones constante, se establecen posiciones destino y el motor se detiene una vez la alcanza. Para ello se definen posiciones de interés que se ubican en la mitad de la región o zona destino en un vector que denominaremos "Zonas", como se puede observar en el siguiente diagrama. Además, se define el destino dependiendo de la posición relativa del motor respecto a la zona destino y se repite el ciclo de cambio de posición hasta que el motor se encuentre donde se desea. Lo anterior se puede observar descrito en el siguiente diagrama, el cual incluye los vectores de control de posición del motor, así como un esquema de las zonas de interés del motor y el diagrama de estados con el que se mueve el motor.
+
+![Motor](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Anteproyecto%20B/Movimiento%20motor.jpg)
+
 
 ***
 ## SOFTWARE
