@@ -10,6 +10,15 @@ La labor del microcontrolador en este proyecto es lograr la comunicación a trav
 
 Para realizar esta función existen funciones más simples que se debe cumplir, entre ellas:
 ### Modular información enviada por LED en el formato en que lo pueda entender el Sensor TSOP1136
+Este sensor tiene ciertas particularidades para poder recibir la información enviada por el LED, entre ellas está la necesidad de modular los bytes enviados en una portadora de 36 kHz, que cada símbolo de información o burst contenga al menos 6 ciclos de la portadora y que haya al menos 10 ciclos de espera entre cada burst. Para asegurar la última condición se decidió que cada símbolo duraría 10 ciclos, de manera que los símbolos "0" sirvan de espera entre los símbolos "1". 
+
+![Infrarrojo](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Anteproyecto%20B/Env%C3%ADo%20por%20Infrarrojo.jpg)
+
+Ahora, para modular y enviar la información se hizo uso de dos unidades en el DemoQE, las cuales son indicadas en el diagrama anterior y son:
+* PWM: Se utiliza para generar la portadora de 36 kHz al establecer su periodo en 27.7 us con duty cycle del 50%.
+* Serial Asíncrono: Éste módulo se encarga de realizar la transmisión de datos, a través de sus puertos Rx y Tx en el cable plano PTC6 y PTC7 respectivamente, de la forma en que se muestra en su versión TTL en el diagrama. Para cubrir la condición de 10 ciclos por símbolo se coloca el baud rate en 3500 baudios (3600 es el caso extremo de 10 ciclos exactos), además de invertir la polaridad de la salida para asegurar que Tx sea cero cuando no se transmite, aunque de igual forma, el sensor infrarrojo invierte la señal recibida.
+
+Una vez se tienen estas dos señales, se modulan ambas al aplicarlas en las entradas de una compuerta AND, la cual realiza una suerte de Modulación de Amplitud cuya salida es la mostrada  al final del diagrama anterior.
 
 
 ***
