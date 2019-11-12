@@ -4,6 +4,12 @@
 
 ***
 ## MICROCONTROLADOR
+La labor del microcontrolador en este proyecto es lograr la comunicación a través de infrarrojo entre las distintas torres. Parte de este proceso incluye ubicar el motor en la zona especificada de la siguiente torre, centrar el LED infrarrojo con el sensor infrarrojo, enviar la información a través del LED y recibirla por el sensor. Además, si el microcontrolador se encuentra en modo Maestro, tendrá que recibir el mensaje y recorrido de la computadora, además de reenviar el mensaje final a la computadora, una vez completado el circuito. Esto se ve en mayor detalle en el siguiente diagrama de estados:
+
+![Máquina de estados](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Anteproyecto%20B/M%C3%A1quina%20de%20estados.jpg)
+
+Para realizar esta función existen funciones más simples que se debe cumplir, entre ellas:
+### Modular información enviada por LED en el formato en que lo pueda entender el Sensor TSOP1136
 
 
 ***
