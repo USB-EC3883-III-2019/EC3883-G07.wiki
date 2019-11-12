@@ -16,6 +16,8 @@
 * 1 Resistencia 120KΩ
 * 1 Transistor 2N3904
 
+En el caso particular de nuestro grupo, se efectuarán 2 torres de comunicación completas por lo que será necesario otro juego completo del listado de materiales anterior. 
+
 ### Sensores:
 * Sensor de proximidad de ultrasonido SFR04/SFR05
 * Detector infrarojo de proximidad (10 a 80 cm) Sharp GP2Y0A21YK
@@ -26,12 +28,15 @@ Los circuitos de Adquisición del infrarrojo y el ultrasonido son los mismos usa
 ![](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Anteproyecto/Circuito%20Adquisicion%20Infrarojo.jpg)
 #### Circuito Adquisicion Ultrasonido:
 ![](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Anteproyecto/Circuito%20Adquisicion%20Ultrasonido.jpg)
+
 Por otro lado, ahora será necesario incorporar un led infrarrojo que actuará como emisor de la señal a transmitir. El circuito a utilizar será un simple amplificador con un BJT tal como se puede observar en la siguiente figura:
+
 ![](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Anteproyecto%20B/Circuito%20Emisor%20IR.jpg)
-La resistencia podrá ser variada para aumentar la corriente que circula por el diodo y así ampliar o disminuir su alcance. Siempre la corriente máxima que éste recibe debe ser inferior a 150mA. 
-El receptor infrarrojo entrega una señal de salida de 5V, de manera que para poder conectarla al microcontrolador será necesaria llevarla a un nivel de 3V lo que se puede hacer con una simple resistencia de 120KΩ conectada entre su salida y tierra. 
+
+La resistencia Rx podrá ser variada para aumentar la corriente que circula por el diodo y así ampliar o disminuir su alcance. Siempre la corriente máxima que éste recibe debe ser inferior a 150mA. 
+El receptor infrarrojo entrega una señal de salida de 5V, de manera que para poder conectarlo al microcontrolador será necesaria llevarla a un nivel de 3V lo que se puede hacer con una simple resistencia de 120KΩ conectada entre su salida y tierra. 
+
 ![](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Anteproyecto%20B/Circuito%20Receptor%20IR.jpg)
-En el caso particular de nuestro grupo se efectuarán 2 torres de comunicación completas por lo que será necesario otro juego completo del listado de materiales anterior. 
 
 ***
 ## MICROCONTROLADOR
