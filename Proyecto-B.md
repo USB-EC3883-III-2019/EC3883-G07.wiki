@@ -6,3 +6,32 @@
 
 ***
 ## SOFTWARE
+Para realizar la interfaz de la torre de comunicación se usó Python 2.7, con las librerías previstas en el Anteproyecto B:  
+
+**1. Serial:** con la cual se realiza la comunicación entre el microcontrolador y la computadora, ya que se usa el protocolo serial RS-232.  
+
+La librería posee dos objetivos:
+* Enviar el mensaje con`serial.write(mensaje)`, previamente codificado al microcontrolador, en caso de estar en modo **maestro**.  
+* Recibir el mensaje con `serial.read()`, el cual llega al microcontrolador desde otra torre, donde al ser **maestro** muestra el mensaje y al estar en modo **esclavo** indica que el mensaje fue enviado por otra torre maestro.  
+
+**2. PyQt4:** esta librería nos ayuda a diseñar la interfaz del programa, haciendo uso de diversos botones, displays, barras, etc. Con el objetivo de realizar las modificaciones en la configuración o instrucciones de la torre, mediante funciones propias de la librería vinculadas a cada componente de la interfaz. 
+![Interfaz](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Proyecto%20B/Interfaz.png)  
+
+**3. Numpy:** es usado para entramar y desentramar el mensaje antes de ser enviado y al ser recibido, respectivamente. El protocolo de comunicación entre torres se mantuvo igual propuesto en el Anteproyecto B:  
+![Protocolo_torres](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Anteproyecto%20B/Protocolo.JPG)  
+Donde:
+* El Byte 0 es identificado por poseer el bit más significativo en "1".
+* El mensaje se encuentra dividido entre el Byte 0 y el Byte 1, tal como se muestra en la figura, para evitar trabajar en el rango límite de funcionamiento de los sensores.
+* Se cuenta con las direcciones **ZX** (zonas) a donde se debe dirigir cada torre para regresar el mensaje al **maestro**.  
+
+Por otro lado, la comunicación inicial entre el maestro y el microcontrolador, posee un parámetro extra en el Byte 1. En este es agregado una zona inicial **Z0**, que le indica a la torre maestro la dirección a la cual debe empezar a transmitir el mensaje.  
+Finalmente, también fue implementado una protocolo para indicarle al microcontrolador que debe entrar en modo **esclavo**, este resulta muy sencillo, ya que simplemente se envían los Bytes 1, 2 y 3 como: `0b00000000`, mientras que el Byte 0 resulta : `0b10100000`, donde el nuevo bit en "1" representa el modo **esclavo**.  
+
+El conjunto y buen uso de estas librerías permite cumplir las tareas propuestas:
+* Seleccionar el modo de funcionamiento de la torre (maestro/esclavo).
+* Realizar el entramado y desentramado del mensaje.
+* Permitir al usuario seleccionar la ruta del mensaje.
+* Ingresar y visualizar los mensajes a través de la interfaz.
+
+Entre las propuestas, se encontraba realizar la codificación contra errores, en caso de ser necesario. Por lo que se puede observar a lo largo del informe, no se realizó ningún tipo de corrección de errores, esto se debe a que el funcionamiento de los sensores resultó ser más que óptimo en las pruebas realizadas, tanto en rango como en transmisión, por lo que nunca se presentó problema en los mensajes recibidos.
+Sin embargo, si fue necesario definir adecuadamente cada proceso para evitar interferencia entre ellos, y verificar el orden del mensaje.
