@@ -14,7 +14,7 @@ En los circuitos se tomo la precacución de montar todas las tierras y fuentes d
 A continuación se muestran los circuitos montados:
 ![](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Proyecto%20B/Circuitos.jpg)
  
-#### Circuito Emisor Infrarrojo:
+#### Motor con Emisor:
 ![](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Proyecto%20B/Motor%20con%20emisor.jpg)
 
 #### Receptor:
