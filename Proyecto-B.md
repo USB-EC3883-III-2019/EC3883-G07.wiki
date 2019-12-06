@@ -20,6 +20,8 @@ A continuación se muestran los circuitos montados:
 #### Receptor:
 ![](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Proyecto%20B/Emisor.jpg)
 
+Cabe mencionar que la transmisión infrarroja funcionó de forma tan eficiente que no fue necesario emplear ni el sonar ni el lidar. Al momento de apuntar hacia una determinada zona, se dirige el motor hacia el centro de la misma y de esa forma el mensaje se transmite de forma efectiva sin tener que efecuar ningún barrido. 
+
 ***
 ## MICROCONTROLADOR
 
