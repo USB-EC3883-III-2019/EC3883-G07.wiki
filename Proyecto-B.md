@@ -1,6 +1,12 @@
 # TORRES DE COMUNICACIÓN
 ## HARDWARE
 
+Los circuitos se implementaron tal como estaba previsto en el anteproyecto:
+#### Circuito Receptor Infrarrojo:
+![](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Anteproyecto%20B/Circuito%20Receptor%20IR.jpg)
+
+#### Circuito Emisor Infrarrojo:
+![](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Anteproyecto/Circuito%20Adquisicion%20Ultrasonido.jpg)
 ***
 ## MICROCONTROLADOR
 
