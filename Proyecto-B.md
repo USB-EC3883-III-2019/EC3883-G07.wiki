@@ -11,7 +11,8 @@ Los circuitos se implementaron tal como estaba previsto en el anteproyecto:
 Tal como se indicó en el anteproyecto, se desarrollaron 2 torres de comunicación completas para poder probar el correcto funcionamiento del diseño, de manera que todos los circuitos se montaron por duplicado.
 
 En los circuitos se tomo la precacución de montar todas las tierras y fuentes de alimentación en estrella con el objeto de evitar tener distintos niveles de voltaje entre los componenentes tal como ocurriría si estuvieran conectados en un solo bus, especialmente al usar componentes con un alto consumo de corriente como es el caso de los motores.
-![](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Proyecto%20B/Circuitos.jpg)
+A continuación se muestran los dos circuitos montados:
+![Circuitos Montados](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Proyecto%20B/Circuitos.jpg)
 
 ***
 ## MICROCONTROLADOR
