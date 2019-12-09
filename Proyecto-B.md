@@ -58,7 +58,7 @@ Tomando en cuenta lo anterior se tiene el siguiente esquema del Modo Esclavo:
 
 ![](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Proyecto%20B/Diagrama%20modo%20esclavo.png)
 
-Para observar las torres en funcionamiento puede ver el siguiente[video](https://youtu.be/fLRntCzdHdA)
+Para observar las torres en funcionamiento puede ver el siguiente [video](https://youtu.be/fLRntCzdHdA)
 
 
 ***
