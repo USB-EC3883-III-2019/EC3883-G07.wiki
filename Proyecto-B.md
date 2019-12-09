@@ -37,6 +37,7 @@ Lo que sí sufrió algunas modificaciones fue el algoritmo general del código. 
 * if(esclavo): Para el caso de que la computadora enviara modo esclavo.
 
 Cuando se recibe de la computadora se procede a hacer lo siguiente:
+
 ![Diagrama de recepción de usuario](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Proyecto%20B/Diagrama%20Recepcion%20de%20computadora.png)
 
 Respecto al modo maestro, se ensambla el mensaje a enviar con el entramado decidido en conjunto, se obtiene la zona y se ubica el motor. En este modo se envía la información recibida del usuario constantemente con una frecuencia determinada por el flag "flagespera" en conjunto con un timer interrupt. En el caso en que se reciba algo por infrarrojo se activa el "flagtorre" y se procede a buscar que la trama recibida esté bien alineada, además, se verifica que los dos últimos bytes, los de las zonas, sean completamente cero, para asegurarse de que el mensaje sea para el maestro y luego se procede a verificar que el carácter recibido sea el mismo carácter original, en caso de ser así, se envía el carácter al maestro y se termina la ejecución en este modo. El siguiente diagrama explica mejor la lógica implementada:
@@ -45,13 +46,19 @@ Respecto al modo maestro, se ensambla el mensaje a enviar con el entramado decid
 Para la ejecución del modo Esclavo se tuvieron que tomar varias medidas para asegurar el correcto funcionamiento de las torres, ya que existen varios problemas de comunicación, entre los cuales se puede destacar: 
 
 * La trama no llega sincronizada por lo que se debe leer de a un carácter hasta que los datos lleguen ordenados.
-* La cabecera ayuda a saber dónde empieza la trama pero se debe revisar completa ya que en el caso de que haya ruido o se reciban dos tramas al mismo tiempo, por lo tanto se revisa que la cabecera empiece en 1 y que todas las demás empiecen en 0.
+* La cabecera ayuda a saber dónde empieza la trama pero se debe revisar completa puesto que pueden darse errores como la presencia de ruido o que se reciban dos tramas al mismo tiempo, por lo tanto se revisa que la cabecera empiece en 1 y que todas las demás empiecen en 0.
 * Existe el problema en que, ya sea por la sensibilidad del sensor o por ruido del protoboard, el emisor también recibe lo que envía, lo cual puede traer problemas de ciclos infinitos o nunca recibir el dato correcto pues el buffer está lleno de los datos enviados.
 
+Por lo explicado anteriormente, el modo esclavo se implementó de una manera específica tomando en cuenta las siguientes condiciones:
+* Una vez recibido un bloque, se revisa que esté alineado, de lo contrario, se recibe un carácter con la intención de realinear lo recibido.
+* Como existe la posibilidad de que la torre se reciba a si misma, al recibir un mensaje que siga la trama acordada, se compara con el mensaje enviado anteriormente para decidir si se toma en cuenta este mensaje o se ignora.
+* Ya que la recepción puede ser complicada, una vez que se reciba un mensaje completo, que siga la trama acordada y que sea distinto al mensaje enviado, se inicia un modo de envío que dura 1 seg, en el que se manda el último mensaje recibido apropiadamente con la misma velocidad en que envía el maestro.
 
+Tomando en cuenta lo anterior se tiene el siguiente esquema del Modo Esclavo:
 
+![](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Proyecto%20B/Diagrama%20modo%20esclavo.png)
 
-[Video de par de torres en funcionamiento](https://youtu.be/fLRntCzdHdA)
+Para observar las torres en funcionamiento puede ver el siguiente[video](https://youtu.be/fLRntCzdHdA)
 
 
 ***
