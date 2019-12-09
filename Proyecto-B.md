@@ -31,6 +31,24 @@ Sin embargo, del anteproyecto se modificó ligeramente el algoritmo de posiciona
 
 ![Diagrama Movimiento Motor](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Proyecto%20B/Esquema%20movimiento%20motor.png)
 
+Lo que sí sufrió algunas modificaciones fue el algoritmo general del código. Donde se agregaron una mayor cantidad de condicionales para asegurar que la comunicación se logre de manera efectiva. Básicamente existen 2 flags de comunicación serial, "flagusuario" que determina cuando se reciben instrucciones de la computadora y "flagtorre" para cuando se reciben mensajes de otra torre. El código está dentro de un ciclo infinito con condicionales:
+* if(flagusuario): Es la condición de inicio de la torre para elegir el modo de trabajo y entra cuando ocurre la interrupción de comunicación serial al recibir un carácter (ASX_OnRxChar).
+* if(maestro): Para el caso de que la computadora enviara modo maestro.
+* if(esclavo): Para el caso de que la computadora enviara modo esclavo.
+
+Cuando se recibe de la computadora se procede a hacer lo siguiente:
+![Diagrama de recepción de usuario](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Proyecto%20B/Diagrama%20Recepcion%20de%20computadora.png)
+
+ en este modo se envía la información recibida del usuario constantemente con una frecuencia determinada por el flag "flagespera" en conjunto con un timer interrupt. En el caso en que se reciba algo por infrarrojo se activa el "flagtorre" y se procede a buscar que la trama recibida esté bien alineada, además, se verifica que los dos últimos bytes, los de las zonas, sean completamente cero, para asegurarse de que el mensaje sea para el maestro y luego se procede a verificar que el carácter recibido sea el mismo carácter original
+
+
+ ya que existen varios problemas de comunicación, entre los cuales se puede destacar: 
+* La trama no llega sincronizada por lo que se debe leer de a un carácter hasta que los datos lleguen ordenados.
+* La cabecera ayuda a saber dónde empieza la trama pero se debe revisar completa ya que en el caso de que haya ruido o se reciban dos tramas al mismo tiempo, por lo tanto se revisa que la cabecera empiece en 1 y que todas las demás empiecen en 0.
+* Existe el problema en que, ya sea por la sensibilidad del sensor o por ruido del protoboard, el emisor también recibe lo que envía, lo cual puede traer problemas de ciclos infinitos o nunca recibir el dato correcto pues el buffer está lleno de los datos enviados.
+
+
+
 [Video de par de torres en funcionamiento](https://youtu.be/fLRntCzdHdA)
 
 
