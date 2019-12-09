@@ -39,7 +39,8 @@ Lo que sí sufrió algunas modificaciones fue el algoritmo general del código. 
 Cuando se recibe de la computadora se procede a hacer lo siguiente:
 ![Diagrama de recepción de usuario](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Proyecto%20B/Diagrama%20Recepcion%20de%20computadora.png)
 
- en este modo se envía la información recibida del usuario constantemente con una frecuencia determinada por el flag "flagespera" en conjunto con un timer interrupt. En el caso en que se reciba algo por infrarrojo se activa el "flagtorre" y se procede a buscar que la trama recibida esté bien alineada, además, se verifica que los dos últimos bytes, los de las zonas, sean completamente cero, para asegurarse de que el mensaje sea para el maestro y luego se procede a verificar que el carácter recibido sea el mismo carácter original
+Respecto al modo maestro, se ensambla el mensaje a enviar con el entramado decidido en conjunto, se obtiene la zona y se ubica el motor. En este modo se envía la información recibida del usuario constantemente con una frecuencia determinada por el flag "flagespera" en conjunto con un timer interrupt. En el caso en que se reciba algo por infrarrojo se activa el "flagtorre" y se procede a buscar que la trama recibida esté bien alineada, además, se verifica que los dos últimos bytes, los de las zonas, sean completamente cero, para asegurarse de que el mensaje sea para el maestro y luego se procede a verificar que el carácter recibido sea el mismo carácter original, en caso de ser así, se envía el carácter al maestro y se termina la ejecución en este modo. El siguiente diagrama explica mejor la lógica implementada:
+![](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Proyecto%20B/Diagrama%20modo%20maestro.png)
 
 
  ya que existen varios problemas de comunicación, entre los cuales se puede destacar: 
