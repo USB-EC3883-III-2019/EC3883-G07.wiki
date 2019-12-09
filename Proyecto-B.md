@@ -24,7 +24,7 @@ Cabe mencionar que la transmisión infrarroja funcionó de forma tan eficiente q
 
 ***
 ## MICROCONTROLADOR
-
+[Video de par de torres en funcionamiento](https://youtu.be/fLRntCzdHdA)
 ***
 ## SOFTWARE
 Para realizar la interfaz de la torre de comunicación se usó Python 2.7, con las librerías previstas en el Anteproyecto B:  
