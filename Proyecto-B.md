@@ -20,11 +20,20 @@ A continuación se muestran los circuitos montados:
 #### Receptor:
 ![](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Proyecto%20B/Emisor.jpg)
 
-Cabe mencionar que la transmisión infrarroja funcionó de forma tan eficiente que no fue necesario emplear ni el sonar ni el lidar. Al momento de apuntar hacia una determinada zona, se dirige el motor hacia el centro de la misma y de esa forma el mensaje se transmite de forma efectiva sin tener que efecuar ningún barrido. 
+Cabe mencionar que la transmisión infrarroja funcionó de forma tan eficiente que no fue necesario emplear ni el sonar ni el lidar. Al momento de apuntar hacia una determinada zona, se dirige el motor hacia el centro de la misma y de esa forma el mensaje se transmite de forma efectiva sin tener que efectuar ningún barrido. 
 
 ***
 ## MICROCONTROLADOR
+En cuanto al microcontrolador, se mantuvo del anteproyecto el método de modulación para enviar por el led infrarrojo usando la unidad de comunicación serial del DemoQE128:
+![Infrarrojo](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Anteproyecto%20B/Env%C3%ADo%20por%20Infrarrojo.jpg)
+
+Sin embargo, del anteproyecto se modificó ligeramente el algoritmo de posicionamiento del motor, principalmente cambiando el orden de las etapas y se agrega un flag asociado a una interrupción de timer que permite controlar la velocidad a la que se cambia los step del motor (12 ms en este caso para un desplazamiento fluido):
+
+![Diagrama Movimiento Motor](https://github.com/USB-EC3883-III-2019/EC3883-G07/blob/master/docs/Imagenes%20Proyecto%20B/Esquema%20movimiento%20motor.png)
+
 [Video de par de torres en funcionamiento](https://youtu.be/fLRntCzdHdA)
+
+
 ***
 ## SOFTWARE
 Para realizar la interfaz de la torre de comunicación se usó Python 2.7, con las librerías previstas en el Anteproyecto B:  
